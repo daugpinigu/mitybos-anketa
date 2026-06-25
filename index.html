@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitybos anketa</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1f2933;--muted:#6b7785;--line:#e2e8ef;--accent:#2f6f4f;--accent2:#e8f3ec;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px;}
+header.top{background:var(--accent);color:#fff;padding:28px 0;margin-bottom:18px;}
+header.top .wrap{padding-bottom:0;}
+header.top h1{margin:0 0 6px;font-size:24px;}
+header.top p{margin:0;opacity:.92;font-size:14px;}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(244,246,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:18px;}
+.toolbar .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600;}
+button:hover{border-color:var(--accent);}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+button.ghost{background:transparent;color:var(--muted);}
+#saved{font-size:13px;color:var(--muted);margin-left:auto;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.04);}
+.card h2{margin:0 0 14px;font-size:19px;color:var(--accent);border-bottom:2px solid var(--accent2);padding-bottom:8px;}
+.card h3{margin:18px 0 8px;font-size:15px;color:var(--ink);}
+.note{background:var(--accent2);border-radius:8px;padding:8px 12px;font-size:13.5px;color:#33503f;margin:0 0 14px;}
+.field{margin-bottom:16px;}
+.field:last-child{margin-bottom:4px;}
+label.q{display:block;font-weight:600;margin-bottom:7px;font-size:15px;}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;background:#fcfdfe;}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;}
+textarea{resize:vertical;}
+.note-input{margin-top:8px;font-size:14px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opts.inline{flex-direction:row;flex-wrap:wrap;gap:14px;}
+.opt{display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:14.5px;padding:2px 0;}
+.opt input{margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:12px;font-size:13px;color:var(--muted);}
+.legend b{color:var(--accent);}
+.rate-cat{margin-bottom:8px;}
+.rate-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #f0f3f6;}
+.rate-name{flex:1 1 200px;min-width:150px;font-size:14.5px;}
+.rate-scale{display:flex;gap:4px;flex:0 0 auto;}
+.rb{position:relative;}
+.rb input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+.rb span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;font-weight:600;font-size:14px;color:var(--muted);background:#fff;}
+.rb input:checked+span{background:var(--accent);color:#fff;border-color:var(--accent);}
+.rate-comment{flex:1 1 160px;min-width:140px;}
+@media(max-width:560px){.rate-name{flex:1 1 100%;}.rate-comment{flex:1 1 100%;}}
+.print-only{display:none;}
+@media print{
+  body{background:#fff;font-size:12px;}
+  .toolbar,header.top .sub,button{display:none!important;}
+  header.top{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 8px;}
+  .wrap{max-width:100%;padding:0;}
+  .card{box-shadow:none;border:none;border-bottom:1px solid #ccc;border-radius:0;page-break-inside:avoid;padding:6px 0;}
+  .card h2{color:#000;}
+  .note,.legend{background:#fff;}
+  input[type=text],textarea{border:none;border-bottom:1px solid #999;background:#fff;}
+  .opt input{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .rb span{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Mitybos anketa</h1>
+    <p class="sub">Užpildykite kuo konkrečiau. Progresas išsaugomas automatiškai šiame įrenginyje. Užpildę – spauskite „Spausdinti / PDF“, „Kopijuoti atsakymus“ arba „Atsisiųsti“ ir nusiųskite treneriui.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <button id="btnPrint" class="primary">🖨 Spausdinti / Išsaugoti PDF</button>
+    <button id="btnCopy">📋 Kopijuoti atsakymus</button>
+    <button id="btnDownload">⬇ Atsisiųsti (.txt)</button>
+    <button id="btnClear" class="ghost">Išvalyti</button>
+    <span id="saved">Automatiškai išsaugoma</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <form id="form" autocomplete="off">
+  <section class="card" data-title="Pagrindinė informacija">
+<h2>Pagrindinė informacija</h2>
+<div class="field" data-type="text" data-label="Vardas, pavardė">
+<label class="q">Vardas, pavardė</label>
+<input type="text" name="f0_0" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Amžius">
+<label class="q">Amžius</label>
+<input type="text" name="f0_1" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Ūgis">
+<label class="q">Ūgis</label>
+<input type="text" name="f0_2" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Dabartinis svoris">
+<label class="q">Dabartinis svoris</label>
+<input type="text" name="f0_3" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Kokio svorio norėtumėte siekti? Jei konkretaus skaičiaus nežinote, parašykite kryptį, pvz. sumažinti svorį, palaikyti svorį arba auginti raumenų masę.">
+<label class="q">Kokio svorio norėtumėte siekti? Jei konkretaus skaičiaus nežinote, parašykite kryptį, pvz. sumažinti svorį, palaikyti svorį arba auginti raumenų masę.</label>
+<textarea name="f0_4" rows="3"></textarea>
+</div>
+
+<div class="field" data-type="text" data-label="Šalis / miestas, kuriame gyvenate">
+<label class="q">Šalis / miestas, kuriame gyvenate</label>
+<input type="text" name="f0_5" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Ar turite sveikatos būklių, apie kurias svarbu žinoti sudarant mitybos planą?">
+<label class="q">Ar turite sveikatos būklių, apie kurias svarbu žinoti sudarant mitybos planą?</label>
+<textarea name="f0_6" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Tikslas">
+<h2>Tikslas</h2>
+<div class="field" data-type="checkbox" data-label="Kokie jūsų pagrindiniai tikslai? Galite pasirinkti kelis:">
+<label class="q">Kokie jūsų pagrindiniai tikslai? Galite pasirinkti kelis:</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="f1_0" value="mažinti kūno svorį"><span>mažinti kūno svorį</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="auginti / išlaikyti raumenų masę"><span>auginti / išlaikyti raumenų masę</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="turėti daugiau energijos"><span>turėti daugiau energijos</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="geriau jaustis"><span>geriau jaustis</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="sumažinti pilvo pūtimą / sunkumo jausmą"><span>sumažinti pilvo pūtimą / sunkumo jausmą</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="pagerinti sporto rezultatus"><span>pagerinti sporto rezultatus</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="susitvarkyti valgymo režimą"><span>susitvarkyti valgymo režimą</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="sumažinti vakarinį persivalgymą"><span>sumažinti vakarinį persivalgymą</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="sumažinti saldumynų / užkandžių poreikį"><span>sumažinti saldumynų / užkandžių poreikį</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="pagerinti miegą"><span>pagerinti miegą</span></label>
+<label class="opt"><input type="checkbox" name="f1_0" value="kita"><span>kita</span></label>
+</div>
+<input type="text" class="note-input" name="f1_0_other" placeholder="jei „kita“ – nurodykite" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Kas jums iki šiol labiausiai trukdė laikytis mitybos?">
+<label class="q">Kas jums iki šiol labiausiai trukdė laikytis mitybos?</label>
+<textarea name="f1_1" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Dabartinė mityba">
+<h2>Dabartinė mityba</h2>
+<div class="field" data-type="textarea" data-label="Aprašykite įprastą darbo dienos mitybą kuo konkrečiau: kelintą valandą valgote ir maždaug ką suvalgote.">
+<label class="q">Aprašykite įprastą darbo dienos mitybą kuo konkrečiau: kelintą valandą valgote ir maždaug ką suvalgote.</label>
+<textarea name="f2_0" rows="3" placeholder="Pvz. 7:30 kava ir pusryčiai, 10:30 užkandis, 13:00 pietūs kavinėje arba darbe, 16:00 kava / saldumynas / užkandis, 18:30 vakarienė."></textarea>
+</div>
+
+<div class="field" data-type="textarea" data-label="Aprašykite savaitgalio mitybą kuo konkrečiau: kada keliatės, kada valgote ir kuo savaitgalis skiriasi nuo darbo dienos.">
+<label class="q">Aprašykite savaitgalio mitybą kuo konkrečiau: kada keliatės, kada valgote ir kuo savaitgalis skiriasi nuo darbo dienos.</label>
+<textarea name="f2_1" rows="3"></textarea>
+</div>
+
+<div class="field" data-type="text" data-label="Kuriuo paros metu dažniausiai sunkiausia laikytis režimo?">
+<label class="q">Kuriuo paros metu dažniausiai sunkiausia laikytis režimo?</label>
+<input type="text" name="f2_2" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar būna vakarinis persivalgymas?">
+<label class="q">Ar būna vakarinis persivalgymas?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f2_3" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f2_3" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f2_3" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f2_3_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar dažnai praleidžiate pusryčius?">
+<label class="q">Ar dažnai praleidžiate pusryčius?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f2_4" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f2_4" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f2_4" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f2_4_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar dažnai valgote labai vėlai?">
+<label class="q">Ar dažnai valgote labai vėlai?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f2_5" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f2_5" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f2_5" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f2_5_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+</section>
+<section class="card" data-title="Dienotvarkė ir valgymas darbo dienomis">
+<h2>Dienotvarkė ir valgymas darbo dienomis</h2>
+<div class="field" data-type="textarea" data-label="Kada dirbate? Jei grafikas skirtingomis dienomis keičiasi, trumpai aprašykite.">
+<label class="q">Kada dirbate? Jei grafikas skirtingomis dienomis keičiasi, trumpai aprašykite.</label>
+<textarea name="f3_0" rows="3"></textarea>
+</div>
+
+<div class="field" data-type="text" data-label="Kada darbo dieną galite valgyti?">
+<label class="q">Kada darbo dieną galite valgyti?</label>
+<input type="text" name="f3_1" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar galite darbe pašildyti maistą?">
+<label class="q">Ar galite darbe pašildyti maistą?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f3_2" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f3_2" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f3_2" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f3_2_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="radio" data-label="Kaip šiuo metu dažniausiai valgote pietus darbo dienomis?">
+<label class="q">Kaip šiuo metu dažniausiai valgote pietus darbo dienomis?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f3_3" value="dažniausiai valgau namuose / savo gamintą maistą"><span>dažniausiai valgau namuose / savo gamintą maistą</span></label>
+<label class="opt"><input type="radio" name="f3_3" value="dažniausiai valgau darbe iš namų atsineštą maistą"><span>dažniausiai valgau darbe iš namų atsineštą maistą</span></label>
+<label class="opt"><input type="radio" name="f3_3" value="dažniausiai valgau kavinėje / restorane / mieste"><span>dažniausiai valgau kavinėje / restorane / mieste</span></label>
+<label class="opt"><input type="radio" name="f3_3" value="būna įvairiai"><span>būna įvairiai</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Jei dažnai valgote mieste, ar norėtumėte tai keisti?">
+<label class="q">Jei dažnai valgote mieste, ar norėtumėte tai keisti?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f3_4" value="taip, norėčiau dažniau neštis / valgyti savo gamintą maistą"><span>taip, norėčiau dažniau neštis / valgyti savo gamintą maistą</span></label>
+<label class="opt"><input type="radio" name="f3_4" value="kartais, bet noriu palikti ir valgymą mieste"><span>kartais, bet noriu palikti ir valgymą mieste</span></label>
+<label class="opt"><input type="radio" name="f3_4" value="ne, pietus mieste noriu palikti kaip įprastą dalyką"><span>ne, pietus mieste noriu palikti kaip įprastą dalyką</span></label>
+<label class="opt"><input type="radio" name="f3_4" value="nežinau, parinkite praktiškiausią variantą"><span>nežinau, parinkite praktiškiausią variantą</span></label>
+</div>
+</div>
+
+<div class="field" data-type="text" data-label="Jei norite palikti valgymą mieste, kiek kartų per savaitę tai būtų realu?">
+<label class="q">Jei norite palikti valgymą mieste, kiek kartų per savaitę tai būtų realu?</label>
+<input type="text" name="f3_5" autocomplete="off">
+</div>
+
+</section>
+<section class="card" data-title="Miegas ir energija">
+<h2>Miegas ir energija</h2>
+<div class="field" data-type="text" data-label="Kada dažniausiai keliatės ir kada įprastai užmiegate?">
+<label class="q">Kada dažniausiai keliatės ir kada įprastai užmiegate?</label>
+<input type="text" name="f4_0" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Kiek valandų dažniausiai miegate?">
+<label class="q">Kiek valandų dažniausiai miegate?</label>
+<input type="text" name="f4_1" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar keliatės su žadintuvu / privalote keltis konkrečiu metu?">
+<label class="q">Ar keliatės su žadintuvu / privalote keltis konkrečiu metu?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f4_2" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f4_2" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f4_2" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f4_2_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar pabundate pailsėję?">
+<label class="q">Ar pabundate pailsėję?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f4_3" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f4_3" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f4_3" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f4_3_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar būna energijos kritimas dienos metu?">
+<label class="q">Ar būna energijos kritimas dienos metu?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f4_4" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f4_4" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f4_4" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f4_4_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Kada dažniausiai norisi saldumynų ar užkandžių, jei išvis norisi?">
+<label class="q">Kada dažniausiai norisi saldumynų ar užkandžių, jei išvis norisi?</label>
+<input type="text" name="f4_5" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar pastebite, kad po prasto miego kitą dieną labiau norisi valgyti?">
+<label class="q">Ar pastebite, kad po prasto miego kitą dieną labiau norisi valgyti?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f4_6" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f4_6" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f4_6" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f4_6_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="radio" data-label="Ar jūsų užmigimo ir atsikėlimo laikas dažnai skiriasi?">
+<label class="q">Ar jūsų užmigimo ir atsikėlimo laikas dažnai skiriasi?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f4_7" value="dažniausiai panašus"><span>dažniausiai panašus</span></label>
+<label class="opt"><input type="radio" name="f4_7" value="darbo dienomis stabilus, savaitgaliais skiriasi"><span>darbo dienomis stabilus, savaitgaliais skiriasi</span></label>
+<label class="opt"><input type="radio" name="f4_7" value="dažnai skiriasi"><span>dažnai skiriasi</span></label>
+<label class="opt"><input type="radio" name="f4_7" value="dirbu pamainomis / grafikas nepastovus"><span>dirbu pamainomis / grafikas nepastovus</span></label>
+</div>
+</div>
+
+</section>
+<section class="card" data-title="Sportas arba planuojamas sportas">
+<h2>Sportas arba planuojamas sportas</h2>
+<p class="note">Pildykite, jei sportuojate arba planuojate pradėti sportuoti.</p>
+
+<div class="field" data-type="text" data-label="Kiek kartų per savaitę sportuojate arba planuojate sportuoti?">
+<label class="q">Kiek kartų per savaitę sportuojate arba planuojate sportuoti?</label>
+<input type="text" name="f5_1" autocomplete="off">
+</div>
+
+<div class="field" data-type="radio" data-label="Ar jau sportuojate, ar dar tik planuojate pradėti?">
+<label class="q">Ar jau sportuojate, ar dar tik planuojate pradėti?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f5_2" value="jau sportuoju"><span>jau sportuoju</span></label>
+<label class="opt"><input type="radio" name="f5_2" value="planuoju pradėti sportuoti"><span>planuoju pradėti sportuoti</span></label>
+</div>
+</div>
+
+<div class="field" data-type="text" data-label="Kuriomis dienomis sportuojate arba planuojate sportuoti?">
+<label class="q">Kuriomis dienomis sportuojate arba planuojate sportuoti?</label>
+<input type="text" name="f5_3" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Kokiu laiku sportuojate arba planuojate sportuoti?">
+<label class="q">Kokiu laiku sportuojate arba planuojate sportuoti?</label>
+<input type="text" name="f5_4" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Trumpai aprašykite, ką sportuojate arba planuojate sportuoti.">
+<label class="q">Trumpai aprašykite, ką sportuojate arba planuojate sportuoti.</label>
+<textarea name="f5_5" rows="3" placeholder="Pvz. jėgos treniruotės salėje, grupinės treniruotės, bėgimas, vaikščiojimas, tenisas, full body treniruotės su svoriais."></textarea>
+</div>
+
+<div class="field" data-type="text" data-label="Kiek trunka arba planuojama, kad truks treniruotė?">
+<label class="q">Kiek trunka arba planuojama, kad truks treniruotė?</label>
+<input type="text" name="f5_6" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar treniruotės intensyvios?">
+<label class="q">Ar treniruotės intensyvios?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_7" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_7" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_7" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_7_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Jei sportuojate ryte: ar sportuojate nevalgę?">
+<label class="q">Jei sportuojate ryte: ar sportuojate nevalgę?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_8" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_8" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_8" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_8_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar valgote prieš treniruotę?">
+<label class="q">Ar valgote prieš treniruotę?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_9" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_9" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_9" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_9_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar valgote po treniruotės?">
+<label class="q">Ar valgote po treniruotės?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_10" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_10" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_10" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_10_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar po treniruotės būna labai didelis alkis?">
+<label class="q">Ar po treniruotės būna labai didelis alkis?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_11" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_11" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_11" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_11_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Jei dar tik planuojate pradėti sportuoti: ar anksčiau sportavote reguliariai?">
+<label class="q">Jei dar tik planuojate pradėti sportuoti: ar anksčiau sportavote reguliariai?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f5_12" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f5_12" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f5_12" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f5_12_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+</section>
+<section class="card" data-title="Mitybos ribojimai">
+<h2>Mitybos ribojimai</h2>
+<div class="field" data-type="checkbox" data-label="Ar turite mitybos ribojimų, kurių plane būtina laikytis? Pažymėkite tik tai, kas yra tikras ribojimas, ne šiaip nemėgstamas produktas.">
+<label class="q">Ar turite mitybos ribojimų, kurių plane būtina laikytis? Pažymėkite tik tai, kas yra tikras ribojimas, ne šiaip nemėgstamas produktas.</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="f6_0" value="neturiu ribojimų / esu visavalgis"><span>neturiu ribojimų / esu visavalgis</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="nevalgau mėsos"><span>nevalgau mėsos</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="nevalgau žuvies"><span>nevalgau žuvies</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="vegetaras"><span>vegetaras</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="veganas"><span>veganas</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="nevalgau pieno produktų"><span>nevalgau pieno produktų</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="turiu alergijų / netoleravimų"><span>turiu alergijų / netoleravimų</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="turiu religinių ar etinių ribojimų"><span>turiu religinių ar etinių ribojimų</span></label>
+<label class="opt"><input type="checkbox" name="f6_0" value="kita"><span>kita</span></label>
+</div>
+<input type="text" class="note-input" name="f6_0_other" placeholder="jei „kita“ – nurodykite" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Jei turite ribojimų, trumpai parašykite, ko tiksliai negalima naudoti plane.">
+<label class="q">Jei turite ribojimų, trumpai parašykite, ko tiksliai negalima naudoti plane.</label>
+<textarea name="f6_1" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Gaminimas ir praktiškumas">
+<h2>Gaminimas ir praktiškumas</h2>
+<div class="field" data-type="textarea" data-label="Ar dažniausiai gaminate tik sau, ar ir kitiems? Ar gyvenate vienas?">
+<label class="q">Ar dažniausiai gaminate tik sau, ar ir kitiems? Ar gyvenate vienas?</label>
+<textarea name="f7_0" rows="3"></textarea>
+</div>
+
+<div class="field" data-type="radio" data-label="Kiek laiko galite skirti pusryčių gamybai?">
+<label class="q">Kiek laiko galite skirti pusryčių gamybai?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f7_1" value="iki 15 min."><span>iki 15 min.</span></label>
+<label class="opt"><input type="radio" name="f7_1" value="iki 25 min."><span>iki 25 min.</span></label>
+<label class="opt"><input type="radio" name="f7_1" value="iki 35 min."><span>iki 35 min.</span></label>
+<label class="opt"><input type="radio" name="f7_1" value="ilgiau, jei verta"><span>ilgiau, jei verta</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Kiek laiko galite skirti pietų gamybai?">
+<label class="q">Kiek laiko galite skirti pietų gamybai?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f7_2" value="iki 20 min."><span>iki 20 min.</span></label>
+<label class="opt"><input type="radio" name="f7_2" value="iki 30 min."><span>iki 30 min.</span></label>
+<label class="opt"><input type="radio" name="f7_2" value="iki 40 min."><span>iki 40 min.</span></label>
+<label class="opt"><input type="radio" name="f7_2" value="ilgiau, jei gaminu kelioms porcijoms arba gamyba nereikalauja nuolatinės priežiūros, pvz. orkaitėje"><span>ilgiau, jei gaminu kelioms porcijoms arba gamyba nereikalauja nuolatinės priežiūros, pvz. orkaitėje</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Kiek laiko galite skirti vakarienės gamybai?">
+<label class="q">Kiek laiko galite skirti vakarienės gamybai?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f7_3" value="iki 20 min."><span>iki 20 min.</span></label>
+<label class="opt"><input type="radio" name="f7_3" value="iki 30 min."><span>iki 30 min.</span></label>
+<label class="opt"><input type="radio" name="f7_3" value="iki 40 min."><span>iki 40 min.</span></label>
+<label class="opt"><input type="radio" name="f7_3" value="ilgiau, jei gaminu kelioms porcijoms arba gamyba nereikalauja nuolatinės priežiūros, pvz. orkaitėje"><span>ilgiau, jei gaminu kelioms porcijoms arba gamyba nereikalauja nuolatinės priežiūros, pvz. orkaitėje</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Ar jums tinka pasigaminti didesnį patiekalo kiekį, kad vieną porciją suvalgytumėte vėliau ir taip sutaupytumėte gaminimo laiko?">
+<label class="q">Ar jums tinka pasigaminti didesnį patiekalo kiekį, kad vieną porciją suvalgytumėte vėliau ir taip sutaupytumėte gaminimo laiko?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f7_4" value="taip, man tai patogu"><span>taip, man tai patogu</span></label>
+<label class="opt"><input type="radio" name="f7_4" value="kartais"><span>kartais</span></label>
+<label class="opt"><input type="radio" name="f7_4" value="ne, noriu dažniau valgyti šviežiai ir dažnesnė maisto gamyba man nėra problema"><span>ne, noriu dažniau valgyti šviežiai ir dažnesnė maisto gamyba man nėra problema</span></label>
+<label class="opt"><input type="radio" name="f7_4" value="nežinau, parinkite taip, kaip būtų praktiškiausia"><span>nežinau, parinkite taip, kaip būtų praktiškiausia</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Jei tinka didesnės porcijos / likučiai kitai dienai, kiek kartų per savaitę toks variantas jums būtų patogus?">
+<label class="q">Jei tinka didesnės porcijos / likučiai kitai dienai, kiek kartų per savaitę toks variantas jums būtų patogus?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f7_5" value="1 kartą"><span>1 kartą</span></label>
+<label class="opt"><input type="radio" name="f7_5" value="2 kartus"><span>2 kartus</span></label>
+<label class="opt"><input type="radio" name="f7_5" value="3 kartus"><span>3 kartus</span></label>
+<label class="opt"><input type="radio" name="f7_5" value="daugiau"><span>daugiau</span></label>
+<label class="opt"><input type="radio" name="f7_5" value="nežinau, parinkite taip, kaip būtų praktiškiausia"><span>nežinau, parinkite taip, kaip būtų praktiškiausia</span></label>
+</div>
+</div>
+
+<div class="field" data-type="checkbox" data-label="Kokią įrangą turite?">
+<label class="q">Kokią įrangą turite?</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="f7_6" value="orkaitė"><span>orkaitė</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="keptuvė"><span>keptuvė</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="grilis"><span>grilis</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="karšto oro gruzdintuvė"><span>karšto oro gruzdintuvė</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="blenderis"><span>blenderis</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="mikrobangė"><span>mikrobangė</span></label>
+<label class="opt"><input type="checkbox" name="f7_6" value="kita"><span>kita</span></label>
+</div>
+<input type="text" class="note-input" name="f7_6_other" placeholder="jei „kita“ – nurodykite" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Ar yra patiekalų, kurių nenorite gaminti dėl sudėtingumo?">
+<label class="q">Ar yra patiekalų, kurių nenorite gaminti dėl sudėtingumo?</label>
+<textarea name="f7_7" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Įvairovė ir patogumas">
+<h2>Įvairovė ir patogumas</h2>
+<div class="field" data-type="radio" data-label="Kas jums patogiau?">
+<label class="q">Kas jums patogiau?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f8_0" value="daugiau skirtingų patiekalų, bet daugiau gaminimo"><span>daugiau skirtingų patiekalų, bet daugiau gaminimo</span></label>
+<label class="opt"><input type="radio" name="f8_0" value="mažiau skirtingų patiekalų, bet vis tiek skaniai ir su mažiau gaminimo"><span>mažiau skirtingų patiekalų, bet vis tiek skaniai ir su mažiau gaminimo</span></label>
+<label class="opt"><input type="radio" name="f8_0" value="vidurinis variantas"><span>vidurinis variantas</span></label>
+</div>
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar jums tinka kartoti tuos pačius pusryčius 2-3 kartus per savaitę, jei jie jums tikrai patinka?">
+<label class="q">Ar jums tinka kartoti tuos pačius pusryčius 2-3 kartus per savaitę, jei jie jums tikrai patinka?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f8_1" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f8_1" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f8_1" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f8_1_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar greitai atsibosta tie patys patiekalai?">
+<label class="q">Ar greitai atsibosta tie patys patiekalai?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f8_2" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f8_2" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f8_2" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f8_2_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+</section>
+<section class="card" data-title="Virškinimas ir savijauta">
+<h2>Virškinimas ir savijauta</h2>
+<div class="field" data-type="yesno" data-label="Ar dažnai pučia pilvą, būna refliuksas ar kitas virškinimo diskomfortas?">
+<label class="q">Ar dažnai pučia pilvą, būna refliuksas ar kitas virškinimo diskomfortas?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f9_0" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f9_0" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f9_0" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f9_0_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar po valgio dažnai jaučiatės apsunkę, mieguisti ar be energijos?">
+<label class="q">Ar po valgio dažnai jaučiatės apsunkę, mieguisti ar be energijos?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f9_1" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f9_1" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f9_1" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f9_1_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Ar tarp valgymų būna stiprus energijos kritimas, drebulys ar silpnumas?">
+<label class="q">Ar tarp valgymų būna stiprus energijos kritimas, drebulys ar silpnumas?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f9_2" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f9_2" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f9_2" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f9_2_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="yesno" data-label="Jei sportuojate, ar po sporto būna labai didelis alkis, silpnumas arba sunku atsistatyti?">
+<label class="q">Jei sportuojate, ar po sporto būna labai didelis alkis, silpnumas arba sunku atsistatyti?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f9_3" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f9_3" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f9_3" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f9_3_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="text" data-label="Ar yra dienos metas, kai savijauta dažniausiai suprastėja?">
+<label class="q">Ar yra dienos metas, kai savijauta dažniausiai suprastėja?</label>
+<input type="text" name="f9_4" autocomplete="off">
+</div>
+
+</section>
+<section class="card" data-title="Saldumynai, užkandžiai ir alkoholis">
+<h2>Saldumynai, užkandžiai ir alkoholis</h2>
+<div class="field" data-type="checkbox" data-label="Kas dažniausiai išmuša iš režimo?">
+<label class="q">Kas dažniausiai išmuša iš režimo?</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="f10_0" value="saldumynai"><span>saldumynai</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="sūrūs užkandžiai"><span>sūrūs užkandžiai</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="alkoholis"><span>alkoholis</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="greitas maistas"><span>greitas maistas</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="didelės porcijos"><span>didelės porcijos</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="vakarinis valgymas"><span>vakarinis valgymas</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="kelionės / išvykos"><span>kelionės / išvykos</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="atostogos"><span>atostogos</span></label>
+<label class="opt"><input type="checkbox" name="f10_0" value="gimtadieniai, šventės, Kūčios / Kalėdos ar kiti susibūrimai"><span>gimtadieniai, šventės, Kūčios / Kalėdos ar kiti susibūrimai</span></label>
+</div>
+</div>
+
+<div class="field" data-type="text" data-label="Ar yra konkretus saldumynas ar užkandis, kurio labiausiai norisi?">
+<label class="q">Ar yra konkretus saldumynas ar užkandis, kurio labiausiai norisi?</label>
+<input type="text" name="f10_1" autocomplete="off">
+</div>
+
+<div class="field" data-type="radio" data-label="Kiek vidutiniškai alkoholio suvartojate per savaitę? (Viena porcija ≈ 1 bokalas alaus, 1 taurė vyno arba 40 ml stipraus gėrimo.)">
+<label class="q">Kiek vidutiniškai alkoholio suvartojate per savaitę? (Viena porcija ≈ 1 bokalas alaus, 1 taurė vyno arba 40 ml stipraus gėrimo.)</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f10_2" value="nevartoju"><span>nevartoju</span></label>
+<label class="opt"><input type="radio" name="f10_2" value="1-2 porcijos per savaitę"><span>1-2 porcijos per savaitę</span></label>
+<label class="opt"><input type="radio" name="f10_2" value="3-5 porcijos per savaitę"><span>3-5 porcijos per savaitę</span></label>
+<label class="opt"><input type="radio" name="f10_2" value="6-9 porcijos per savaitę"><span>6-9 porcijos per savaitę</span></label>
+<label class="opt"><input type="radio" name="f10_2" value="10 ir daugiau porcijų per savaitę"><span>10 ir daugiau porcijų per savaitę</span></label>
+<label class="opt"><input type="radio" name="f10_2" value="būna retai, bet didesniais kiekiais per šventes / išvykas"><span>būna retai, bet didesniais kiekiais per šventes / išvykas</span></label>
+</div>
+</div>
+
+</section>
+<section class="card" data-title="Maisto papildai">
+<h2>Maisto papildai</h2>
+<div class="field" data-type="checkbox" data-label="Ar šiuo metu vartojate maisto papildus?">
+<label class="q">Ar šiuo metu vartojate maisto papildus?</label>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="f11_0" value="nevartoju"><span>nevartoju</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="baltymų miltelius"><span>baltymų miltelius</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="kreatiną"><span>kreatiną</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="omega-3"><span>omega-3</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="vitaminą D"><span>vitaminą D</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="magnį"><span>magnį</span></label>
+<label class="opt"><input type="checkbox" name="f11_0" value="kitus"><span>kitus</span></label>
+</div>
+<input type="text" class="note-input" name="f11_0_other" placeholder="jei „kita“ – nurodykite" autocomplete="off">
+</div>
+
+<div class="field" data-type="radio" data-label="Ar planuojate vartoti maisto papildus, jei jie būtų praktiškai naudingi?">
+<label class="q">Ar planuojate vartoti maisto papildus, jei jie būtų praktiškai naudingi?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f11_1" value="taip"><span>taip</span></label>
+<label class="opt"><input type="radio" name="f11_1" value="galbūt"><span>galbūt</span></label>
+<label class="opt"><input type="radio" name="f11_1" value="ne, nenoriu papildų"><span>ne, nenoriu papildų</span></label>
+</div>
+</div>
+
+<div class="field" data-type="radio" data-label="Ar jums tinka, kad baltymų milteliai būtų naudojami receptuose?">
+<label class="q">Ar jums tinka, kad baltymų milteliai būtų naudojami receptuose?</label>
+<div class="opts">
+<label class="opt"><input type="radio" name="f11_2" value="taip, tinka košėse / blynuose / kokteiliuose"><span>taip, tinka košėse / blynuose / kokteiliuose</span></label>
+<label class="opt"><input type="radio" name="f11_2" value="tinka tik kokteiliuose"><span>tinka tik kokteiliuose</span></label>
+<label class="opt"><input type="radio" name="f11_2" value="nenoriu naudoti baltymų miltelių maiste"><span>nenoriu naudoti baltymų miltelių maiste</span></label>
+<label class="opt"><input type="radio" name="f11_2" value="nežinau, parinkite taip, kaip būtų praktiškiausia"><span>nežinau, parinkite taip, kaip būtų praktiškiausia</span></label>
+</div>
+</div>
+
+<div class="field" data-type="textarea" data-label="Jei vartojate papildus, parašykite kokius, kokiomis dozėmis ir kada juos vartojate.">
+<label class="q">Jei vartojate papildus, parašykite kokius, kokiomis dozėmis ir kada juos vartojate.</label>
+<textarea name="f11_3" rows="3"></textarea>
+</div>
+
+<div class="field" data-type="textarea" data-label="Jei turite neseniai darytus kraujo tyrimus, galite juos pridėti arba parašyti svarbiausius rodiklius. Tai nėra privaloma, bet gali padėti tiksliau įvertinti papildų ir mitybos kryptį.">
+<label class="q">Jei turite neseniai darytus kraujo tyrimus, galite juos pridėti arba parašyti svarbiausius rodiklius. Tai nėra privaloma, bet gali padėti tiksliau įvertinti papildų ir mitybos kryptį.</label>
+<textarea name="f11_4" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Kelionės, šventės ir išvykos">
+<h2>Kelionės, šventės ir išvykos</h2>
+<div class="field" data-type="yesno" data-label="Ar jums aktualios aiškios gairės, kaip elgtis atostogų, kelionių, švenčių ar gimtadienių metu, kad po jų būtų lengviau grįžti į režimą?">
+<label class="q">Ar jums aktualios aiškios gairės, kaip elgtis atostogų, kelionių, švenčių ar gimtadienių metu, kad po jų būtų lengviau grįžti į režimą?</label>
+<div class="opts inline">
+<label class="opt"><input type="radio" name="f12_0" value="Taip"><span>Taip</span></label>
+<label class="opt"><input type="radio" name="f12_0" value="Ne"><span>Ne</span></label>
+<label class="opt"><input type="radio" name="f12_0" value="Kartais"><span>Kartais</span></label>
+</div>
+<input type="text" class="note-input" name="f12_0_note" placeholder="komentaras (nebūtina)" autocomplete="off">
+</div>
+
+<div class="field" data-type="textarea" data-label="Jei dažnai keliaujate, vykstate į komandiruotes ar turite savaitgalio išvykų, trumpai parašykite, kaip dažnai tai būna.">
+<label class="q">Jei dažnai keliaujate, vykstate į komandiruotes ar turite savaitgalio išvykų, trumpai parašykite, kaip dažnai tai būna.</label>
+<textarea name="f12_1" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Papildoma informacija">
+<h2>Papildoma informacija</h2>
+<div class="field" data-type="textarea" data-label="Ar yra dar kažkas apie jūsų dienotvarkę, maistą, savijautą ar įpročius, ką svarbu žinoti, kad planas būtų praktiškas ir lengviau išlaikomas?">
+<label class="q">Ar yra dar kažkas apie jūsų dienotvarkę, maistą, savijautą ar įpročius, ką svarbu žinoti, kad planas būtų praktiškas ir lengviau išlaikomas?</label>
+<textarea name="f13_0" rows="3"></textarea>
+</div>
+
+</section>
+<section class="card" data-title="Produktų ir patiekalų vertinimas">
+<h2>Produktų ir patiekalų vertinimas</h2>
+<p class="note">Įvertinkite nuo 1 iki 5. Komentare parašykite, jei produktas tinka tik tam tikra forma, atsibodo, pučia pilvą, greitai sugenda arba nenorite jo plane.</p>
+<div class="legend"><span><b>1</b> nenoriu plane</span><span><b>2</b> geriau nenaudoti</span><span><b>3</b> gali būti, ne per dažnai</span><span><b>4</b> patinka</span><span><b>5</b> labai patinka</span></div>
+<div class="rate-cat" data-cat="Patiekalų tipai">
+<h3>Patiekalų tipai</h3>
+<div class="rate-row" data-product="Sriubos">
+<div class="rate-name">Sriubos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Troškiniai">
+<div class="rate-name">Troškiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kepsniai">
+<div class="rate-name">Kepsniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Salotos">
+<div class="rate-name">Salotos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Lietuviški / paprasti namų patiekalai">
+<div class="rate-name">Lietuviški / paprasti namų patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Mėsa orkaitėje">
+<div class="rate-name">Mėsa orkaitėje</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Žuvis orkaitėje">
+<div class="rate-name">Žuvis orkaitėje</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Patiekalai su varške">
+<div class="rate-name">Patiekalai su varške</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Greiti sūrūs pusryčiai, pvz. sumuštiniai, skrebučiai, trapučiai">
+<div class="rate-name">Greiti sūrūs pusryčiai, pvz. sumuštiniai, skrebučiai, trapučiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Blynai / lietiniai">
+<div class="rate-name">Blynai / lietiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Apkepai">
+<div class="rate-name">Apkepai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Tortilijos / kebabai / wrapai">
+<div class="rate-name">Tortilijos / kebabai / wrapai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Makaronų patiekalai">
+<div class="rate-name">Makaronų patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Itališko tipo patiekalai">
+<div class="rate-name">Itališko tipo patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Meksikietiško tipo patiekalai">
+<div class="rate-name">Meksikietiško tipo patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Azijietiško tipo patiekalai">
+<div class="rate-name">Azijietiško tipo patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Indiško tipo patiekalai">
+<div class="rate-name">Indiško tipo patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_16" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_16" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_16" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_16" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_16" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_16_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Graikiško / Viduržemio tipo patiekalai">
+<div class="rate-name">Graikiško / Viduržemio tipo patiekalai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r0_17" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r0_17" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r0_17" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r0_17" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r0_17" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r0_17_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Mėsa, paukštiena ir kiaušiniai">
+<h3>Mėsa, paukštiena ir kiaušiniai</h3>
+<div class="rate-row" data-product="Vištienos filė">
+<div class="rate-name">Vištienos filė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Vištienos šlaunelių mėsa">
+<div class="rate-name">Vištienos šlaunelių mėsa</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kalakutiena">
+<div class="rate-name">Kalakutiena</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Jautiena kepsniams">
+<div class="rate-name">Jautiena kepsniams</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Malta jautiena / jautienos faršas">
+<div class="rate-name">Malta jautiena / jautienos faršas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kepenys">
+<div class="rate-name">Kepenys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Dešrelės">
+<div class="rate-name">Dešrelės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kiauliena">
+<div class="rate-name">Kiauliena</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Malta kiauliena / kiaulienos faršas">
+<div class="rate-name">Malta kiauliena / kiaulienos faršas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ėriena">
+<div class="rate-name">Ėriena</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Antiena">
+<div class="rate-name">Antiena</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kiaušiniai">
+<div class="rate-name">Kiaušiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Virti kiaušiniai">
+<div class="rate-name">Virti kiaušiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kepti kiaušiniai">
+<div class="rate-name">Kepti kiaušiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kiaušiniai patiekaluose">
+<div class="rate-name">Kiaušiniai patiekaluose</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Virtas / rūkytas kumpis">
+<div class="rate-name">Virtas / rūkytas kumpis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Lašiniai">
+<div class="rate-name">Lašiniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r1_16" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r1_16" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r1_16" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r1_16" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r1_16" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r1_16_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Žuvis ir jūros gėrybės">
+<h3>Žuvis ir jūros gėrybės</h3>
+<div class="rate-row" data-product="Lašiša">
+<div class="rate-name">Lašiša</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Sūdyta lašiša">
+<div class="rate-name">Sūdyta lašiša</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Upėtakis">
+<div class="rate-name">Upėtakis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Menkė">
+<div class="rate-name">Menkė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Lydeka">
+<div class="rate-name">Lydeka</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Dorada">
+<div class="rate-name">Dorada</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Silkė">
+<div class="rate-name">Silkė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Tunas konservuotas">
+<div class="rate-name">Tunas konservuotas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Tunas šviežias">
+<div class="rate-name">Tunas šviežias</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Krevetės">
+<div class="rate-name">Krevetės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Karpis">
+<div class="rate-name">Karpis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kitos baltos žuvys">
+<div class="rate-name">Kitos baltos žuvys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kitos jūros gėrybės">
+<div class="rate-name">Kitos jūros gėrybės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r2_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r2_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r2_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r2_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r2_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r2_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Pieno produktai ir sūriai">
+<h3>Pieno produktai ir sūriai</h3>
+<div class="rate-row" data-product="Pienas">
+<div class="rate-name">Pienas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pienas patiekaluose">
+<div class="rate-name">Pienas patiekaluose</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Graikiškas jogurtas">
+<div class="rate-name">Graikiškas jogurtas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Natūralus jogurtas">
+<div class="rate-name">Natūralus jogurtas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kefyras">
+<div class="rate-name">Kefyras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pasukos">
+<div class="rate-name">Pasukos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Varškė">
+<div class="rate-name">Varškė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Grūdėta varškė">
+<div class="rate-name">Grūdėta varškė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Varškės sūris">
+<div class="rate-name">Varškės sūris</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Varškės sūreliai">
+<div class="rate-name">Varškės sūreliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Fermentinis sūris">
+<div class="rate-name">Fermentinis sūris</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kietasis sūris">
+<div class="rate-name">Kietasis sūris</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Fetos sūris">
+<div class="rate-name">Fetos sūris</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Mocarela">
+<div class="rate-name">Mocarela</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Grietinė / grietinėlė">
+<div class="rate-name">Grietinė / grietinėlė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kokosų pienas patiekaluose">
+<div class="rate-name">Kokosų pienas patiekaluose</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r3_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r3_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r3_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r3_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r3_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r3_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Vegetariški baltymų šaltiniai">
+<h3>Vegetariški baltymų šaltiniai</h3>
+<div class="rate-row" data-product="Tofu">
+<div class="rate-name">Tofu</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Soja / sojos produktai">
+<div class="rate-name">Soja / sojos produktai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Lęšiai">
+<div class="rate-name">Lęšiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avinžirniai">
+<div class="rate-name">Avinžirniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pupelės">
+<div class="rate-name">Pupelės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Humusas">
+<div class="rate-name">Humusas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Paneer / paniras">
+<div class="rate-name">Paneer / paniras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Augaliniai baltymų milteliai">
+<div class="rate-name">Augaliniai baltymų milteliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r4_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r4_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r4_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r4_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r4_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r4_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Kruopos, duona ir angliavandeniai">
+<h3>Kruopos, duona ir angliavandeniai</h3>
+<div class="rate-row" data-product="Makaronai">
+<div class="rate-name">Makaronai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Duona">
+<div class="rate-name">Duona</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ryžiai">
+<div class="rate-name">Ryžiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bulvės">
+<div class="rate-name">Bulvės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Batatai">
+<div class="rate-name">Batatai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Grikiai">
+<div class="rate-name">Grikiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avižos">
+<div class="rate-name">Avižos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Penkių grūdų kruopos">
+<div class="rate-name">Penkių grūdų kruopos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Trijų grūdų kruopos">
+<div class="rate-name">Trijų grūdų kruopos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Manai">
+<div class="rate-name">Manai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kuskusas">
+<div class="rate-name">Kuskusas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bulguras">
+<div class="rate-name">Bulguras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bolivinė balanda">
+<div class="rate-name">Bolivinė balanda</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Perlinės kruopos">
+<div class="rate-name">Perlinės kruopos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ryžių trapučiai / paplotėliai">
+<div class="rate-name">Ryžių trapučiai / paplotėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Grikių trapučiai / paplotėliai">
+<div class="rate-name">Grikių trapučiai / paplotėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kukurūzų trapučiai / paplotėliai">
+<div class="rate-name">Kukurūzų trapučiai / paplotėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_16" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_16" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_16" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_16" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_16" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_16_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Granola">
+<div class="rate-name">Granola</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_17" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_17" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_17" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_17" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_17" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_17_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avižiniai sausainiai">
+<div class="rate-name">Avižiniai sausainiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_18" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_18" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_18" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_18" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_18" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_18_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Javainių batonėliai">
+<div class="rate-name">Javainių batonėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_19" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_19" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_19" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_19" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_19" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_19_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kukurūzų dribsniai">
+<div class="rate-name">Kukurūzų dribsniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r5_20" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r5_20" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r5_20" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r5_20" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r5_20" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r5_20_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Daržovės, grybai ir žalumynai">
+<h3>Daržovės, grybai ir žalumynai</h3>
+<div class="rate-row" data-product="Agurkai">
+<div class="rate-name">Agurkai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pomidorai">
+<div class="rate-name">Pomidorai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Paprika">
+<div class="rate-name">Paprika</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Morkos">
+<div class="rate-name">Morkos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bulvės kaip garnyras">
+<div class="rate-name">Bulvės kaip garnyras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Burokėliai">
+<div class="rate-name">Burokėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Brokoliai">
+<div class="rate-name">Brokoliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kalafijoras">
+<div class="rate-name">Kalafijoras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Cukinija">
+<div class="rate-name">Cukinija</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Baklažanai">
+<div class="rate-name">Baklažanai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kopūstai">
+<div class="rate-name">Kopūstai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Rauginti kopūstai">
+<div class="rate-name">Rauginti kopūstai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Marinuoti agurkėliai">
+<div class="rate-name">Marinuoti agurkėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Salotų lapai">
+<div class="rate-name">Salotų lapai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Rukola">
+<div class="rate-name">Rukola</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Špinatai">
+<div class="rate-name">Špinatai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Svogūnai">
+<div class="rate-name">Svogūnai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_16" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_16" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_16" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_16" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_16" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_16_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Svogūnų laiškai">
+<div class="rate-name">Svogūnų laiškai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_17" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_17" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_17" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_17" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_17" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_17_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Česnakai">
+<div class="rate-name">Česnakai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_18" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_18" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_18" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_18" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_18" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_18_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Porai">
+<div class="rate-name">Porai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_19" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_19" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_19" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_19" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_19" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_19_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ridikėliai">
+<div class="rate-name">Ridikėliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_20" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_20" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_20" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_20" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_20" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_20_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Žirneliai">
+<div class="rate-name">Žirneliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_21" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_21" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_21" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_21" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_21" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_21_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kukurūzai">
+<div class="rate-name">Kukurūzai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_22" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_22" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_22" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_22" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_22" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_22_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pupelės">
+<div class="rate-name">Pupelės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_23" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_23" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_23" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_23" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_23" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_23_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avinžirniai">
+<div class="rate-name">Avinžirniai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_24" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_24" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_24" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_24" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_24" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_24_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pievagrybiai / grybai">
+<div class="rate-name">Pievagrybiai / grybai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_25" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_25" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_25" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_25" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_25" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_25_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Smidrai">
+<div class="rate-name">Smidrai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_26" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_26" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_26" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_26" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_26" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_26_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Salieras">
+<div class="rate-name">Salieras</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_27" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_27" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_27" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_27" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_27" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_27_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Žalumynai, pvz. krapai, petražolės, kalendra">
+<div class="rate-name">Žalumynai, pvz. krapai, petražolės, kalendra</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r6_28" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r6_28" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r6_28" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r6_28" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r6_28" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r6_28_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Vaisiai ir uogos">
+<h3>Vaisiai ir uogos</h3>
+<div class="rate-row" data-product="Obuoliai">
+<div class="rate-name">Obuoliai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bananai">
+<div class="rate-name">Bananai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Apelsinai">
+<div class="rate-name">Apelsinai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Mandarinai">
+<div class="rate-name">Mandarinai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Arbūzai">
+<div class="rate-name">Arbūzai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ananasai">
+<div class="rate-name">Ananasai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Greipfrutai">
+<div class="rate-name">Greipfrutai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kiviai">
+<div class="rate-name">Kiviai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kriaušės">
+<div class="rate-name">Kriaušės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Melionai">
+<div class="rate-name">Melionai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Persikai">
+<div class="rate-name">Persikai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Nektarinai">
+<div class="rate-name">Nektarinai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Persimonai">
+<div class="rate-name">Persimonai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Vynuogės">
+<div class="rate-name">Vynuogės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Mangai">
+<div class="rate-name">Mangai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Braškės">
+<div class="rate-name">Braškės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avietės">
+<div class="rate-name">Avietės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_16" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_16" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_16" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_16" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_16" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_16_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Šilauogės">
+<div class="rate-name">Šilauogės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_17" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_17" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_17" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_17" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_17" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_17_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Trešnės">
+<div class="rate-name">Trešnės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_18" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_18" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_18" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_18" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_18" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_18_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kitos uogos">
+<div class="rate-name">Kitos uogos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_19" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_19" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_19" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_19" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_19" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_19_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Džiovinti vaisiai">
+<div class="rate-name">Džiovinti vaisiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r7_20" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r7_20" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r7_20" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r7_20" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r7_20" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r7_20_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Riešutai, sėklos ir riebalai">
+<h3>Riešutai, sėklos ir riebalai</h3>
+<div class="rate-row" data-product="Riešutai">
+<div class="rate-name">Riešutai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Anakardžiai">
+<div class="rate-name">Anakardžiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Graikiniai riešutai">
+<div class="rate-name">Graikiniai riešutai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Migdolai">
+<div class="rate-name">Migdolai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Lazdynų riešutai">
+<div class="rate-name">Lazdynų riešutai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pistacijos">
+<div class="rate-name">Pistacijos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Riešutų sviestas">
+<div class="rate-name">Riešutų sviestas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Riešutų ir džiovintų vaisių mišinys">
+<div class="rate-name">Riešutų ir džiovintų vaisių mišinys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Chia sėklos">
+<div class="rate-name">Chia sėklos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Linų sėmenys">
+<div class="rate-name">Linų sėmenys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Moliūgų sėklos">
+<div class="rate-name">Moliūgų sėklos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Sezamo sėklos">
+<div class="rate-name">Sezamo sėklos</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Avokadas">
+<div class="rate-name">Avokadas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Alyvuogės">
+<div class="rate-name">Alyvuogės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Alyvuogių aliejus">
+<div class="rate-name">Alyvuogių aliejus</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_14" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_14" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_14" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_14" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_14" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_14_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Sviestas">
+<div class="rate-name">Sviestas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r8_15" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r8_15" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r8_15" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r8_15" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r8_15" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r8_15_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Padažai, prieskoniai ir skonio akcentai">
+<h3>Padažai, prieskoniai ir skonio akcentai</h3>
+<div class="rate-row" data-product="Garstyčios">
+<div class="rate-name">Garstyčios</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Krienai">
+<div class="rate-name">Krienai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Adžika">
+<div class="rate-name">Adžika</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Balzamiko actas">
+<div class="rate-name">Balzamiko actas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pesto padažas">
+<div class="rate-name">Pesto padažas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pomidorų padažas">
+<div class="rate-name">Pomidorų padažas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Saldžiarūgštis padažas">
+<div class="rate-name">Saldžiarūgštis padažas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Sojos padažas">
+<div class="rate-name">Sojos padažas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kario pasta / karis">
+<div class="rate-name">Kario pasta / karis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Čimičiuri / žolelių padažas">
+<div class="rate-name">Čimičiuri / žolelių padažas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Cinamonas">
+<div class="rate-name">Cinamonas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_10" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_10" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_10" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_10" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_10" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_10_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Kakava">
+<div class="rate-name">Kakava</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_11" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_11" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_11" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_11" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_11" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_11_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Medus">
+<div class="rate-name">Medus</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_12" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_12" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_12" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_12" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_12" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_12_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Uogienė">
+<div class="rate-name">Uogienė</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r9_13" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r9_13" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r9_13" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r9_13" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r9_13" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r9_13_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Saldumynai, užkandžiai ir laisvesni pasirinkimai">
+<h3>Saldumynai, užkandžiai ir laisvesni pasirinkimai</h3>
+<div class="rate-row" data-product="Juodas šokoladas">
+<div class="rate-name">Juodas šokoladas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Pieninis šokoladas">
+<div class="rate-name">Pieninis šokoladas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Šokoladiniai saldainiai">
+<div class="rate-name">Šokoladiniai saldainiai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_2" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_2" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_2" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_2" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_2" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_2_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Bandelės">
+<div class="rate-name">Bandelės</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_3" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_3" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_3" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_3" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_3" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_3_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Čipsai">
+<div class="rate-name">Čipsai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_4" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_4" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_4" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_4" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_4" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_4_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Baltyminis batonėlis">
+<div class="rate-name">Baltyminis batonėlis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_5" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_5" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_5" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_5" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_5" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_5_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Javainių batonėlis">
+<div class="rate-name">Javainių batonėlis</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_6" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_6" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_6" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_6" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_6" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_6_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Varškės sūrelis kaip skanėstas">
+<div class="rate-name">Varškės sūrelis kaip skanėstas</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_7" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_7" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_7" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_7" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_7" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_7_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Ledai">
+<div class="rate-name">Ledai</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_8" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_8" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_8" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_8" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_8" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_8_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Konkretus mėgstamas saldumynas / užkandis (komentare nurodykite koks)">
+<div class="rate-name">Konkretus mėgstamas saldumynas / užkandis (komentare nurodykite koks)</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r10_9" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r10_9" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r10_9" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r10_9" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r10_9" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r10_9_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+<div class="rate-cat" data-cat="Sultys">
+<h3>Sultys</h3>
+<div class="rate-row" data-product="Vaisių sultys">
+<div class="rate-name">Vaisių sultys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r11_0" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r11_0" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r11_0" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r11_0" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r11_0" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r11_0_c" placeholder="komentaras" autocomplete="off">
+</div>
+<div class="rate-row" data-product="Daržovių sultys">
+<div class="rate-name">Daržovių sultys</div>
+<div class="rate-scale">
+<label class="rb"><input type="radio" name="r11_1" value="1"><span>1</span></label>
+<label class="rb"><input type="radio" name="r11_1" value="2"><span>2</span></label>
+<label class="rb"><input type="radio" name="r11_1" value="3"><span>3</span></label>
+<label class="rb"><input type="radio" name="r11_1" value="4"><span>4</span></label>
+<label class="rb"><input type="radio" name="r11_1" value="5"><span>5</span></label>
+</div>
+<input type="text" class="rate-comment" name="r11_1_c" placeholder="komentaras" autocomplete="off">
+</div>
+</div>
+</section>
+  </form>
+</div>
+
+<script>
+const KEY='mitybos_anketa_v1';
+const form=document.getElementById('form');
+function controls(){return form.querySelectorAll('input,textarea');}
+function saveState(){
+  const data={};
+  controls().forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio'){ if(el.checked) data[el.name+'::'+el.value]=1; }
+    else if(el.value) data[el.name]=el.value;
+  });
+  localStorage.setItem(KEY,JSON.stringify(data));
+  const s=document.getElementById('saved');
+  s.textContent='Išsaugota ✓';
+  clearTimeout(window._st); window._st=setTimeout(()=>{s.textContent='Automatiškai išsaugoma';},1500);
+}
+function restoreState(){
+  let raw; try{raw=localStorage.getItem(KEY);}catch(e){return;}
+  if(!raw)return; let data; try{data=JSON.parse(raw);}catch(e){return;}
+  controls().forEach(el=>{
+    if(el.type==='checkbox'||el.type==='radio'){ if(data[el.name+'::'+el.value]) el.checked=true; }
+    else if(data[el.name]!=null) el.value=data[el.name];
+  });
+}
+function serializeField(f){
+  const t=f.dataset.type, label=f.dataset.label;
+  if(t==='text'||t==='textarea'){const v=f.querySelector('input,textarea').value.trim(); return v?label+': '+v:null;}
+  if(t==='yesno'){const c=f.querySelector('input[type=radio]:checked');const note=f.querySelector('.note-input').value.trim();
+    if(!c&&!note)return null; let s=label+': '+(c?c.value:'—'); if(note)s+=' — '+note; return s;}
+  if(t==='radio'){const c=f.querySelector('input[type=radio]:checked'); return c?label+': '+c.value:null;}
+  if(t==='checkbox'){const ch=[...f.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+    const other=f.querySelector('.note-input'); const ov=other?other.value.trim():'';
+    if(!ch.length&&!ov)return null; let s=label+': '+ch.join(', '); if(ov)s+=(ch.length?' ':'')+'(kita: '+ov+')'; return s;}
+  return null;
+}
+function buildText(){
+  const lines=['MITYBOS ANKETA',''];
+  const name=(form.querySelector('[name=f0_0]')||{}).value;
+  if(name&&name.trim())lines.push('Klientas: '+name.trim(),'');
+  form.querySelectorAll('section.card').forEach(card=>{
+    const items=[];
+    card.querySelectorAll('.field').forEach(f=>{const s=serializeField(f); if(s)items.push(s);});
+    card.querySelectorAll('.rate-cat').forEach(cat=>{
+      const rows=[];
+      cat.querySelectorAll('.rate-row').forEach(r=>{
+        const c=r.querySelector('input[type=radio]:checked');
+        const cm=r.querySelector('.rate-comment').value.trim();
+        if(c||cm){let l='  - '+r.dataset.product+': '+(c?c.value:'—'); if(cm)l+=' ('+cm+')'; rows.push(l);}
+      });
+      if(rows.length){items.push(cat.dataset.cat+':'); items.push(...rows);}
+    });
+    if(items.length){lines.push('=== '+card.dataset.title+' ==='); lines.push(...items); lines.push('');}
+  });
+  return lines.join('\n').trim()+'\n';
+}
+function copyText(){
+  const t=buildText();
+  navigator.clipboard.writeText(t).then(()=>flash('Atsakymai nukopijuoti – įklijuokite į žinutę ar el. laišką treneriui.'))
+  .catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();flash('Atsakymai nukopijuoti.');});
+}
+function downloadText(){
+  const t=buildText();const blob=new Blob([t],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mitybos-anketa-atsakymai.txt';
+  document.body.appendChild(a);a.click();a.remove();flash('Failas atsisiųstas – prisekite jį treneriui.');
+}
+function flash(msg){const s=document.getElementById('saved');s.textContent=msg;clearTimeout(window._st);window._st=setTimeout(()=>{s.textContent='Automatiškai išsaugoma';},4000);}
+function clearAll(){if(confirm('Išvalyti visus atsakymus? Šio veiksmo atšaukti negalėsite.')){localStorage.removeItem(KEY);form.reset();flash('Išvalyta.');}}
+document.addEventListener('input',saveState);
+document.addEventListener('change',saveState);
+restoreState();
+document.getElementById('btnPrint').onclick=()=>window.print();
+document.getElementById('btnCopy').onclick=copyText;
+document.getElementById('btnDownload').onclick=downloadText;
+document.getElementById('btnClear').onclick=clearAll;
+</script>
+</body>
+</html>
